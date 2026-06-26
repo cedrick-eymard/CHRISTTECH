@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Christ-Tech – Cédrick Sossou | Technicien Informatique</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">CHRIST<span style="background:linear-gradient(135deg,#7c3aed,#00ffe7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">TECH</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Accueil</a></li>
+    <li><a onclick="showPage('services')" id="nav-services">Services</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">À Propos</a></li>
+    <li><a onclick="showPage('cv-page')" id="nav-cv" class="nav-cv-btn">📄 CV</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════ HOME ════════ -->
+<div class="page active" id="home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <!-- Ambient glow blobs -->
+    <div style="position:absolute;left:-200px;top:20%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,180,255,.08),transparent 70%);pointer-events:none;z-index:0;"></div>
+    <div style="position:absolute;right:-100px;bottom:10%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.07),transparent 70%);pointer-events:none;z-index:0;"></div>
+
+    <div class="hero-left">
+      <div class="hero-tag">Le technicien qu'il vous faut</div>
+      <h1 class="hero-name glitch-text" data-text="CÉDRICK SOSSOU">CÉDRICK SOSSOU</h1>
+      <div class="hero-title-line">Technicien Informatique</div>
+      <div class="typed-wrap">
+        &gt; <span id="typed-text"></span><span class="typed-cursor">|</span>
+      </div>
+      <p class="hero-desc">Développeur web, créateur d'applications, spécialiste réseau et technicien de maintenance — je transforme vos idées numériques en solutions concrètes.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('services')">Mes Services</button>
+        <button class="btn-outline" onclick="showPage('contact')">Me Contacter</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="orbit-frame">
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="orbit orbit-3">
+          <div class="crn c-tl"></div><div class="crn c-tr"></div>
+          <div class="crn c-bl"></div><div class="crn c-br"></div>
+        </div>
+        <div class="orbit-center" id="orbitCenter">
+          <div class="profile-placeholder" id="profilePlaceholder">💻</div>
+          <img id="heroProfileImg" class="profile-photo" src="" alt="" style="display:none;"/>
+        </div>
+        <div class="orbit-dot od1"></div>
+        <div class="orbit-dot od2"></div>
+        <div class="orbit-dot od3"></div>
+        <div class="dnode dn1">🔧 Dev Web</div>
+        <div class="dnode dn2">📡 Réseau</div>
+        <div class="dnode dn3">🛡️ Sécurité</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-number" data-target="6">0</div><div class="stat-label">Services Offerts</div></div>
+    <div class="stat-item"><div class="stat-number" data-target="100">0</div><div class="stat-label">% Satisfaction</div></div>
+    <div class="stat-item"><div class="stat-number" data-target="24">0</div><div class="stat-label">Heures / 7</div></div>
+    <div class="stat-item"><div class="stat-number" data-target="50">0</div><div class="stat-label">Projets Réalisés</div></div>
+  </div>
+
+</div><!-- /home -->
+
+<!-- ════════ SERVICES ════════ -->
+<div class="page" id="services">
+  <div class="sec">
+    <div class="section-header reveal">
+      <div class="section-tag">Ce que je fais</div>
+      <h2 class="section-title">Mes Services</h2>
+      <p class="section-desc">Des solutions informatiques complètes, fiables et adaptées à vos besoins.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card reveal">
+        <div class="svc-icon">🌐</div>
+        <div class="svc-title">Développement Web</div>
+        <p class="svc-desc">Conception et développement de sites web modernes, responsives et performants adaptés à votre image.</p>
+        <ul class="svc-list">
+          <li>Sites vitrines & portfolios</li>
+          <li>Sites e-commerce</li>
+          <li>HTML / CSS / JavaScript</li>
+          <li>Intégration CMS</li>
+        </ul>
+        <span class="svc-badge">Frontend & Backend</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">📱</div>
+        <div class="svc-title">Développement d'Applications</div>
+        <p class="svc-desc">Création d'applications mobiles et desktop sur mesure pour automatiser et optimiser vos processus.</p>
+        <ul class="svc-list">
+          <li>Applications Android</li>
+          <li>Applications de gestion</li>
+          <li>Interfaces utilisateur modernes</li>
+          <li>Tests & déploiement</li>
+        </ul>
+        <span class="svc-badge">Mobile & Desktop</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">🔧</div>
+        <div class="svc-title">Maintenance Informatique</div>
+        <p class="svc-desc">Diagnostic, réparation et entretien de vos équipements informatiques pour un fonctionnement optimal.</p>
+        <ul class="svc-list">
+          <li>Réparation PC & laptops</li>
+          <li>Installation logiciels & OS</li>
+          <li>Sauvegarde & récupération</li>
+          <li>Optimisation des performances</li>
+        </ul>
+        <span class="svc-badge">Intervention Rapide</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">⌨️</div>
+        <div class="svc-title">Programmation</div>
+        <p class="svc-desc">Développement de scripts, algorithmes et solutions logicielles pour automatiser vos tâches complexes.</p>
+        <ul class="svc-list">
+          <li>Python & automatisation</li>
+          <li>Scripts shell & batch</li>
+          <li>Bases de données SQL</li>
+          <li>API & intégrations</li>
+        </ul>
+        <span class="svc-badge">Multi-langages</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">🛡️</div>
+        <div class="svc-title">Sécurité Réseau</div>
+        <p class="svc-desc">Audit, configuration et sécurisation de vos infrastructures réseau contre les intrusions et menaces.</p>
+        <ul class="svc-list">
+          <li>Configuration pare-feu</li>
+          <li>Analyse des vulnérabilités</li>
+          <li>Sécurisation WiFi</li>
+          <li>Surveillance réseau</li>
+        </ul>
+        <span class="svc-badge">Protection 24/7</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">📡</div>
+        <div class="svc-title">Montage d'Antennes</div>
+        <p class="svc-desc">Installation, orientation et configuration d'antennes pour maximiser la qualité de votre signal réseau.</p>
+        <ul class="svc-list">
+          <li>Antennes WiFi longue portée</li>
+          <li>Antennes TNT & satellite</li>
+          <li>Câblage réseau RJ45</li>
+          <li>Tests & optimisation signal</li>
+        </ul>
+        <span class="svc-badge">Terrain & Technique</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ À PROPOS ════════ -->
+<div class="page" id="about">
+  <div class="sec">
+    <div class="section-header reveal">
+      <div class="section-tag">Qui suis-je</div>
+      <h2 class="section-title">À Propos</h2>
+      <p class="section-desc">Un passionné de technologie au service de votre transformation numérique.</p>
+    </div>
+    <div class="about-wrap">
+      <div class="about-box reveal-l">
+        <div class="about-box-title">Mon Profil</div>
+        <p>Je suis <strong style="color:var(--cyan)">Cédrick Sossou</strong>, technicien informatique passionné, originaire de Covè. Actuellement élève en 2ème année au lycée Archimède de Bohicon, je combine études et pratique pour offrir des services tech de qualité.</p>
+        <p>Fondateur de <strong style="color:var(--cyan)">Christ-Tech</strong>, je mets mon expertise au service des particuliers, des entreprises et des institutions qui souhaitent tirer le meilleur de l'informatique.</p>
+        <p>Ma devise : <em style="color:var(--green)">"La technologie au service de l'homme, pas l'inverse."</em></p>
+        <div class="about-values">
+          <div class="value-item"><div class="value-icon">⚡</div><div class="value-label">Rapidité</div></div>
+          <div class="value-item"><div class="value-icon">🎯</div><div class="value-label">Précision</div></div>
+          <div class="value-item"><div class="value-icon">🔒</div><div class="value-label">Fiabilité</div></div>
+          <div class="value-item"><div class="value-icon">🤝</div><div class="value-label">Confiance</div></div>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-body">
+              <div class="tl-year">2022 — Débuts</div>
+              <div class="tl-text">Premières expériences en maintenance informatique et montage réseaux pour des particuliers à Bohicon.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-body">
+              <div class="tl-year">2023 — Développement Web</div>
+              <div class="tl-text">Maîtrise du HTML, CSS et JavaScript. Premiers projets de sites web pour des clients locaux.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-body">
+              <div class="tl-year">2024 — Sécurité & Réseaux</div>
+              <div class="tl-text">Spécialisation en sécurité réseau et montage d'antennes. Lancement officiel de Christ-Tech.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot" style="background:var(--cyan);box-shadow:var(--gc)"></div></div>
+            <div class="tl-body">
+              <div class="tl-year">2025–2026 — Aujourd'hui</div>
+              <div class="tl-text">Développement d'applications, programmation avancée et expansion de Christ-Tech dans la région.</div>
+            </div>
+          </div>
+        </div>
+        <!-- Skills bars -->
+        <div class="about-box" style="margin-top:2rem;">
+          <div class="about-box-title" style="font-size:1rem;">Compétences Techniques</div>
+          <div style="display:flex;flex-direction:column;gap:1rem;margin-top:1rem;">
+            <div class="skill-item">
+              <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;">
+                <span style="font-size:.9rem;color:var(--cyan);">Développement Web</span>
+                <span style="font-size:.85rem;color:var(--muted);">85%</span>
+              </div>
+              <div style="height:6px;background:rgba(0,180,255,.15);border-radius:4px;overflow:hidden;">
+                <div class="skill-bar" data-width="85" style="height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:4px;transition:width 1.2s ease;box-shadow:var(--gc);"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;">
+                <span style="font-size:.9rem;color:var(--cyan);">Maintenance Informatique</span>
+                <span style="font-size:.85rem;color:var(--muted);">90%</span>
+              </div>
+              <div style="height:6px;background:rgba(0,180,255,.15);border-radius:4px;overflow:hidden;">
+                <div class="skill-bar" data-width="90" style="height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:4px;transition:width 1.2s .2s ease;"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;">
+                <span style="font-size:.9rem;color:var(--cyan);">Sécurité Réseau</span>
+                <span style="font-size:.85rem;color:var(--muted);">75%</span>
+              </div>
+              <div style="height:6px;background:rgba(0,180,255,.15);border-radius:4px;overflow:hidden;">
+                <div class="skill-bar" data-width="75" style="height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:4px;transition:width 1.2s .4s ease;"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;">
+                <span style="font-size:.9rem;color:var(--cyan);">Programmation</span>
+                <span style="font-size:.85rem;color:var(--muted);">80%</span>
+              </div>
+              <div style="height:6px;background:rgba(0,180,255,.15);border-radius:4px;overflow:hidden;">
+                <div class="skill-bar" data-width="80" style="height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:4px;transition:width 1.2s .6s ease;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ CV PAGE ════════ -->
+<div class="page" id="cv-page">
+  <div class="sec">
+    <div class="section-header reveal">
+      <div class="section-tag">Mon Curriculum Vitae</div>
+      <h2 class="section-title">Mon CV</h2>
+      <p class="section-desc">Cliquez pour ajouter l'image de votre CV — il s'affichera instantanément.</p>
+    </div>
+
+    <div class="cv-upload-zone" id="cvUploadZone">
+      <div class="cv-drop" onclick="document.getElementById('cvInput').click()">
+        <div class="cv-drop-icon">📄</div>
+        <h3>Insérer le CV</h3>
+        <p>Cliquez ici pour uploader une image de votre CV<br/><small style="color:#4a7a99;">(JPG, PNG, PDF-image)</small></p>
+      </div>
+      <input type="file" id="cvInput" accept="image/*" style="display:none" onchange="loadCV(this)"/>
+    </div>
+
+    <div class="cv-preview" id="cvPreview">
+      <img id="cvImg" src="" alt="CV de Cédrick Sossou"/>
+      <div class="cv-preview-btns">
+        <button class="btn-primary" onclick="downloadCV()">⬇ Télécharger</button>
+        <button class="btn-danger" onclick="removeCV()">✕ Supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ CONTACT ════════ -->
+<div class="page" id="contact">
+  <div class="sec">
+    <div class="section-header reveal">
+      <div class="section-tag">Parlons-nous</div>
+      <h2 class="section-title">Contact</h2>
+      <p class="section-desc">Disponible pour tout projet, intervention ou collaboration. Réponse sous 24h.</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="reveal-l">
+        <div class="contact-info" style="margin-bottom:2rem;">
+          <h3>COORDONNÉES</h3>
+          <p>Remplissez le formulaire ou contactez-moi directement via l'un de ces canaux.</p>
+          <div class="contact-items">
+            <div class="c-item"><div class="c-ico">📞</div><div><div class="c-lbl">Téléphone</div><div class="c-val">01 44 86 00 56</div></div></div>
+            <div class="c-item"><div class="c-ico">📧</div><div><div class="c-lbl">Email</div><div class="c-val"><a href="mailto:sossoucedrick2@gmail.com">sossoucedrick2@gmail.com</a></div></div></div>
+            <div class="c-item"><div class="c-ico">📍</div><div><div class="c-lbl">Localisation</div><div class="c-val">Bohicon, Bénin</div></div></div>
+            <div class="c-item"><div class="c-ico">🕐</div><div><div class="c-lbl">Disponibilité</div><div class="c-val">Lun–Sam 8h–19h · Urgences 24/7</div></div></div>
+          </div>
+        </div>
+        <!-- Réseaux -->
+        <div style="background:rgba(4,20,40,.8);border:1px solid rgba(0,180,255,.15);border-radius:12px;padding:1.5rem;">
+          <p style="color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:.85rem;letter-spacing:2px;margin-bottom:1rem;">RÉSEAUX SOCIAUX</p>
+          <div class="footer-socials" style="justify-content:flex-start;">
+            <a href="https://facebook.com" target="_blank" title="Facebook">f</a>
+            <a href="https://wa.me/22901448600" target="_blank" title="WhatsApp">W</a>
+            <a href="https://twitter.com" target="_blank" title="Twitter">𝕏</a>
+            <a href="https://instagram.com" target="_blank" title="Instagram">📷</a>
+            <a href="https://t.me" target="_blank" title="Telegram">✈️</a>
+          </div>
+        </div>
+      </div>
+      <!-- FORM -->
+      <div class="reveal-r">
+        <form class="contact-form" onsubmit="sendMsg(event)">
+          <div class="form-group">
+            <label>Nom complet</label>
+            <input type="text" placeholder="Votre nom…" required/>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="votre@email.com" required/>
+          </div>
+          <div class="form-group">
+            <label>Pourquoi me contacter ?</label>
+            <select required>
+              <option value="" disabled selected>Choisir un service…</option>
+              <option>Développement Web</option>
+              <option>Développement d'Applications</option>
+              <option>Maintenance Informatique</option>
+              <option>Programmation</option>
+              <option>Sécurité Réseau</option>
+              <option>Montage d'Antennes</option>
+              <option>Autre / Question</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Décrivez votre projet ou besoin…" required></textarea>
+          </div>
+          <button type="submit" class="btn-send">Envoyer le message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER (shared) -->
+<footer id="main-footer" style="display:none;">
+  <div class="footer-logo">CHRIST<span style="-webkit-text-fill-color:var(--blue);">TECH</span></div>
+  <p>Cédrick Sossou — Technicien Informatique · Bohicon, Bénin</p>
+  <div class="footer-line"></div>
+  <div class="footer-socials">
+    <a href="https://facebook.com" target="_blank">f</a>
+    <a href="https://wa.me/22901448600" target="_blank">W</a>
+    <a href="https://twitter.com" target="_blank">𝕏</a>
+    <a href="https://instagram.com" target="_blank">📷</a>
+    <a href="https://t.me" target="_blank">✈️</a>
+  </div>
+  <p style="margin-top:1.5rem;font-size:.85rem;">© 2026 Christ-Tech. Tous droits réservés.</p>
+</footer>
+
+<script>
+/* ══ PARTICLES CANVAS ══ */
+(function(){
+  const c=document.getElementById('particles'),ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<80;i++)pts.push({
+    x:Math.random()*1920,y:Math.random()*1080,
+    vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,
+    r:Math.random()*1.5+.5,
+    color:Math.random()>.5?'rgba(0,180,255,':'rgba(0,255,231,'
+  });
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;
+      if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.color+'.6)';ctx.fill();
+    });
+    // Draw lines between close pts
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){
+        ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.strokeStyle=`rgba(0,180,255,${.15*(1-d/120)})`;ctx.lineWidth=.5;ctx.stroke();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ══ NAV ══ */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const n=document.getElementById('nav-'+id.replace('-page',''));
+  if(n)n.classList.add('active');
+  // show footer on all except home
+  const f=document.getElementById('main-footer');
+  f.style.display=id==='home'?'none':'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id!=='home')setTimeout(initReveal,100);
+  // Close mobile menu
+  document.getElementById('navLinks').classList.remove('open');
+  // Trigger skills animation
+  if(id==='about')setTimeout(animSkills,500);
+}
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+/* ══ TYPING EFFECT ══ */
+const phrases=['Développeur Web','Développeur d\'Applications','Technicien Réseau',
+  'Spécialiste Sécurité','Monteur d\'Antennes','Programmeur Passionné'];
+let pi=0,ci=0,deleting=false;
+function typeIt(){
+  const el=document.getElementById('typed-text');
+  if(!el)return;
+  const phrase=phrases[pi];
+  if(!deleting){
+    el.textContent=phrase.slice(0,++ci);
+    if(ci===phrase.length){deleting=true;setTimeout(typeIt,1800);return;}
+  }else{
+    el.textContent=phrase.slice(0,--ci);
+    if(ci===0){deleting=false;pi=(pi+1)%phrases.length;}
+  }
+  setTimeout(typeIt,deleting?60:90);
+}
+typeIt();
+
+/* ══ COUNTER ANIMATION ══ */
+function animCounters(){
+  document.querySelectorAll('.stat-number[data-target]').forEach(el=>{
+    const target=+el.dataset.target,dur=1600;
+    let start=null;
+    function step(ts){
+      if(!start)start=ts;
+      const prog=Math.min((ts-start)/dur,1);
+      el.textContent=Math.round(prog*target)+(el.dataset.target==='100'?'%':'+'||'');
+      if(prog<1)requestAnimationFrame(step);
+      else el.textContent=target+(target===100?'%':target===24?'/7':'+');
+    }
+    requestAnimationFrame(step);
+  });
+}
+setTimeout(animCounters,600);
+
+/* ══ SCROLL REVEAL ══ */
+function initReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+  },{threshold:.1});
+  document.querySelectorAll('.reveal:not(.visible),.reveal-l:not(.visible),.reveal-r:not(.visible)')
+    .forEach(el=>obs.observe(el));
+}
+initReveal();
+
+/* ══ SKILL BARS ══ */
+function animSkills(){
+  document.querySelectorAll('.skill-bar').forEach(bar=>{
+    bar.style.width=bar.dataset.width+'%';
+  });
+}
+
+/* ══ CV ══ */
+function loadCV(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    document.getElementById('cvImg').src=e.target.result;
+    document.getElementById('cvUploadZone').style.display='none';
+    const prev=document.getElementById('cvPreview');
+    prev.style.display='block';
+    // Store for download
+    prev.dataset.src=e.target.result;
+    prev.dataset.name=file.name;
+  };
+  reader.readAsDataURL(file);
+}
+function downloadCV(){
+  const prev=document.getElementById('cvPreview');
+  const a=document.createElement('a');
+  a.href=prev.dataset.src;
+  a.download='CV_Cedrick_Sossou.'+prev.dataset.name.split('.').pop();
+  a.click();
+}
+function removeCV(){
+  document.getElementById('cvImg').src='';
+  document.getElementById('cvPreview').style.display='none';
+  document.getElementById('cvUploadZone').style.display='block';
+  document.getElementById('cvInput').value='';
+}
+
+/* ══ CONTACT FORM ══ */
+function sendMsg(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.btn-send');
+  btn.textContent='✅ Envoyé !';
+  btn.style.background='linear-gradient(135deg,#00ff88,#00b4ff)';
+  setTimeout(()=>{
+    btn.textContent='Envoyer le message →';
+    btn.style.background='';
+    e.target.reset();
+  },3000);
+}
+
+/* ══ PROFILE PHOTO from Cédrick Restaurant if available ══ */
+// Link hero profile to the orbit center
+(function(){
+  // slight pulse on orbit dots
+  const dots=document.querySelectorAll('.orbit-dot');
+  let t=0;
+  setInterval(()=>{
+    t+=.05;
+    dots.forEach((d,i)=>{
+      const scale=1+.3*Math.sin(t+i*2);
+      d.style.transform=`scale(${scale})`;
+    });
+  },50);
+})();
+</script>
+</body>
+</html>
